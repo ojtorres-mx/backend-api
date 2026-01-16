@@ -1,0 +1,21 @@
+	
+	https://codeigniter4.github.io/userguide/incoming/routing.html#http-verb-routes
+	
+	
+	
+	
+	HTTP Verb 		URI						Action				Description
+	---------------------------------------------------------------------------------------------------
+	GET				/users					index				Show a list of all users
+
+	GET				/users/new				new					Show the user creation form
+
+	POST			/users					create				Save a new user to the database
+
+	GET				/users/(:num)			show				Display a specific user by their ID
+
+	GET				/users/(:num)/edit		edit				Show the form for editing a user
+
+	PUT/PATCH		/users/(:num)			update				Update a specific user in the database
+
+	DELETE			/users/(:num)			delete				Delete a specific user

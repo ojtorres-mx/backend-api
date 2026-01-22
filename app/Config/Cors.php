@@ -36,7 +36,11 @@ class Cors extends BaseConfig
          */
         'allowedOrigins' =>
         [
-            'allowedOrigins' => ['http://pyrgous-admin.local'], // Explicitly list the client origin
+            'allowedOrigins' => // Explicitly list the client origin
+			[
+				'http://pyrgous-admin.local',
+				'http://backend-api.local/public/api/prods'
+			], 
             'allowedHeaders' => ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization', 'Client-Security-Token'],
             'allowedMethods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], // Allow all necessary methods
             'maxAge' => 3600,

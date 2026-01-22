@@ -22,7 +22,6 @@ class Products extends ResourceController
     }
 
 
-
     /**
      * Return the properties of a resource object.
      *

@@ -74,6 +74,7 @@ class Filters extends BaseFilters
      *     after: array<string, array{except: list<string>|string}>|list<string>
      * }
      */
+	 
     public array $globals = [
         'before' => [
             // 'honeypot',
@@ -85,6 +86,7 @@ class Filters extends BaseFilters
             'toolbar',
             // 'honeypot',
             // 'secureheaders',
+			'cors' // Add 'cors' here as well for After filters
         ],
     ];
 

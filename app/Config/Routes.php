@@ -13,15 +13,23 @@ $routes->resource('products');
 
 $routes->group('', ['filter' => 'cors'], static function (RouteCollection $routes): void {
     // Group your API routes here
-    $routes->group('api', ['namespace' => '\\App\\Controllers\\Api'], function ($routes) {
+    $routes->group('api', ['namespace' => '\\App\\Controllers\\API'], function ($routes) {
         $routes->resource('products');
         // ... other API routes
+		$routes->get('prods', 'Products::productsShort');
+	
     });
 
-    // Add a route to handle OPTIONS requests for the API
-    $routes->options('api/(:any)', static function () {
-        $response = service('response');
-        $response->setStatusCode(200); // Or 204 No Content
-        return $response;
+	// Handle OPTIONS preflight requests for the specific route
+    $routes->options('api/prods', static function () {
+        return Services::response()->setStatusCode(204)->setHeader('Allow', 'OPTIONS, GET, POST, PUT, DELETE');
     });
+	
+	$routes->options('(:any)', static function () {
+		// Return an empty response with CORS headers applied by the filter
+		return Services::response();
+	}, ['filter' => 'cors']);
+
+	
 });
+

@@ -1,0 +1,29 @@
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+
+/**
+ * @var RouteCollection $routes
+ */
+$routes->get('/', 'Home::index');
+$routes->resource('products');
+
+
+// In app/Config/Routes.php
+
+$routes->group('', ['filter' => 'cors'], static function (RouteCollection $routes): void {
+    // Group your API routes here
+    $routes->group('api', ['namespace' => '\\App\\Controllers\\API'], function ($routes) {
+        $routes->resource('products');
+        // ... other API routes
+		$routes->get('prods', 'Products::productsShort');
+	
+    });
+
+	// Handle OPTIONS preflight requests for the specific route
+    $routes->options('api/prods', static function () {
+        return Services::response()->setStatusCode(204)->setHeader('Allow', 'OPTIONS, GET, POST, PUT, DELETE');
+    });
+	
+});
+

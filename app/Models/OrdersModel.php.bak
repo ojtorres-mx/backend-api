@@ -1,0 +1,140 @@
+<?php
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+use InvalidArgumentException;
+
+class OrdersModel extends Model
+{
+    protected $table = 'orders_master';
+
+    protected $primaryKey = 'master_id';
+
+    protected $useAutoIncrement = true;
+
+    protected $useTimestamps = true;
+
+    protected $updatedField  = 'updated_at';
+
+    /*
+        $allowedFields is used to specify which fields in the database table can be set
+        using insert(), update(), or save() methods of the Model.
+    */
+    protected $allowedFields =
+    [
+        'master_id',
+        'status',
+        'order_number',
+        'requestor',
+        'customer_code',
+        'total_amount',
+        'subtotal',
+        'taxes',
+        'discount',
+        'vendor_code',
+        'order_date',
+        'expected_delivery_date',
+        'company_name',
+        'contact_info',
+        'billing_address',
+        'shipping_address',
+        'shipping_method',
+        'shipping_terms',
+        'payment_terms',
+        'authorization',
+        'has_returned_products',
+        'has_missed_products',
+        'has_rejected_products',
+        'created_at',
+        'updated_at',
+        'created_by',
+        'updated_by',
+    ];
+
+
+    /* 
+        $validationRules are specifically used by the model's built-in insert() and update() methods,
+        or any method that calls the validate() or validateData() methods, 
+        but can also be manually skipped or customized. 
+    */
+    protected $validationRules =
+    [
+        'status'                    => 'string',
+        'order_number'              => 'required|regex_match[/^SDP\d{2}\d{3}$/]', // The field must be in the format SDPYY### (e.g., SDP26123).'
+        'requestor'                 => 'string',
+        'customer_code'             => 'string',
+        'total_amount'              => 'decimal|greater_than[0]',
+        'subtotal'                  => 'decimal|greater_than[0]',
+        'taxes'                     => 'decimal|greater_than[0]',
+        'discount'                  => 'decimal|greater_than[0]',
+        'vendor_code'               => 'string',
+        'order_date'                => 'string',
+        'expected_delivery_date'    => 'string',
+        'company_name'              => 'string',
+        'contact_info'              => 'string',
+        'billing_address'           => 'string',
+        'shipping_address'          => 'string',
+        'shipping_method'           => 'string',
+        'shipping_terms'            => 'string',
+        'payment_terms'             => 'string',
+        'authorization'             => 'string',
+        'has_returned_products'     => 'string',
+        'has_missed_products'       => 'string',
+        'has_rejected_products'     => 'string',
+
+    ];
+
+
+
+    /*
+	*	return an 'Order' number based in the latest + 1
+	*/
+    # 
+    private function get_next_order_number()
+    {
+        # regex_match[/^SDP\d{2}\d{3}$/]'
+
+        $order_number = 'SDP' . date('y') . '001';
+
+        $builder = $this->table('orders_master');
+        $totalRows = $builder->countAll();
+
+        if ($totalRows > 0) {
+            $builder->orderBy('id', 'DESC'); // Order by the primary key descending
+            $query   = $builder->get(1);     // Limit to 1 result
+            $row = $query->getRow();         // Get the single result row as an object
+
+            if (isset($row)) {
+                $order_number = $row->order_number;
+                $l = strlen($row->order_number);
+                if ($l == 8) {    # SDP20001
+                    $last = substr($order_number, 5, 3);
+                    $next = $last + 1;
+                    if ($next < 10) $next = '00' . $next;
+                    else
+					if ($next < 100) $next = '0' . $next;
+
+                    $sdp_yy = substr($order_number, 3, 2);
+                    if ($sdp_yy != date('y')) $sdp_yy = date('y');
+                    $order_number = 'SDP' . $sdp_yy . $next;
+                    //die($sdp_yy . ' - current sdp: ' . $row->order_number . ' next sdp: ' .$product_request_number.  ' last: ' . $last . ' next: ' . $next);
+                }
+            }
+        }
+
+        return $order_number;
+    }
+
+
+
+    // Order Number Custom validation method 
+    public function checkOrderNumber($order_number): bool
+    {
+        // The regex dynamically includes the current year
+        $currentYear = date('y');
+        $pattern = "/^SDP{$currentYear}\d{3}$/";
+
+        return (bool) preg_match($pattern, $order_number);
+    }
+}

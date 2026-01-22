@@ -28,6 +28,7 @@ class ProductsModel extends Model
         'product_code',
         'line',
         'name',
+        'stock',
         'qty',
         'uom',
         'price',
@@ -49,8 +50,9 @@ class ProductsModel extends Model
         'product_code' => 'required|alpha_numeric',
         'line'         => 'alpha_numeric',
         'name'         => 'string',
-        'qty'          => 'integer',
+        'stock'        => 'required|decimal',
+        'qty'          => 'required|decimal',
         'uom'          => 'string',
-        'price'        => 'decimal',
+        'price'        => 'decimal|greater_than[0]',
     ];
 }

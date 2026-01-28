@@ -16,12 +16,14 @@ $routes->group('', ['filter' => 'cors'], static function (RouteCollection $route
     // Group your API routes here
     $routes->group('api', ['namespace' => '\\App\\Controllers\\API'], function ($routes) {
         $routes->resource('products');
+        $routes->resource('customers');
         $routes->resource('orders');
 
-        $routes->get('prods', 'Products::productsShort');
-        $routes->get('orders_numbers/(.*)', 'Orders::getOrderNumbersByUser/$1');
-        $routes->get('order_by_number/(.*)',  'Orders::getOrderByNumber/$1');
-        $routes->get('order_short/(.*)',  'Orders::getOrderMasterShort/$1');
+        $routes->get('prods',                   'Products::productsShort');
+        $routes->get('customers_short',         'Customers::customersShort');
+        $routes->get('orders_numbers/(.*)',     'Orders::getOrderNumbersByUser/$1');
+        $routes->get('order_by_number/(.*)',    'Orders::getOrderByNumber/$1');
+        $routes->get('order_short/(.*)',        'Orders::getOrderMasterShort/$1');
     });
 
     // Handle OPTIONS preflight requests for the specific route

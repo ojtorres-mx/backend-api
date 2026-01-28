@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\API;
 
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\RESTful\ResourceController;
@@ -22,22 +22,21 @@ class Products extends ResourceController
     }
 
 
-	
+
+
     /**
-	 * Short version of Products Fields
+     * Short version of Products Fields
      * Return an array of resource objects, themselves in array format.
      * 
      * @return ResponseInterface
      */
     public function productsShort()
     {
-		$products = $this->model->findAll();
-        return $this->respond($products);
-        /*
-		$prods = $this->model->select('id, product_code, name, qty, uom')->findAll();
-        
-		return $this->respond($prods);
-		*/
+		$prods = $this->model->select('id, name')
+                     ->orderBy('name', 'ASC') // Order by the 'name' column in ascending order
+                     ->findAll();
+		// dd("last query", getLastQuery());
+        return $this->respond($prods);
     }
 
 

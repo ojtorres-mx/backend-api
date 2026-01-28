@@ -32,8 +32,10 @@ class Products extends ResourceController
      */
     public function productsShort()
     {
-
-        $prods = $this->model->select('id, name')->findAll();
+		$prods = $this->model->select('id, name')
+                     ->orderBy('name', 'ASC') // Order by the 'name' column in ascending order
+                     ->findAll();
+		
         return $this->respond($prods);
     }
 

@@ -21,22 +21,20 @@ class Products extends ResourceController
         return $this->respond($products);
     }
 
-	
 
-	
+
+
     /**
-	 * Short version of Products Fields
+     * Short version of Products Fields
      * Return an array of resource objects, themselves in array format.
      * 
      * @return ResponseInterface
      */
     public function productsShort()
     {
-		
-		$prods = $this->model->select('id, product_code, name, qty, uom')->findAll();
-        
-		return $this->respond($prods);
-		
+
+        $prods = $this->model->select('id, name')->findAll();
+        return $this->respond($prods);
     }
 
 

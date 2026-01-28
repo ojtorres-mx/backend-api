@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\RESTful\ResourceController;
+use App\Models\OrdersModel;
 
 class Orders extends ResourceController
 {
@@ -14,7 +15,8 @@ class Orders extends ResourceController
      */
     public function index()
     {
-        //
+        $orders = $this->model->findAll();
+        return $this->respond($orders);
     }
 
     /**
@@ -26,7 +28,16 @@ class Orders extends ResourceController
      */
     public function show($id = null)
     {
-        //
+        $orderModel = new OrdersModel();
+        $order = $orderModel->getOrderWithDetails($id);
+
+        if ($order) {
+            // $order is an Order entity with a 'details' property 
+            // containing an array of OrderDetail entities
+            return view('order_details', ['order' => $order]);
+        } else {
+            // Handle order not found
+        }
     }
 
     /**

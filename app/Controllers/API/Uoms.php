@@ -4,10 +4,11 @@ namespace App\Controllers\API;
 
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\RESTful\ResourceController;
+use App\Models\UomsModel;
 
-class Products extends ResourceController
+class Uoms extends ResourceController
 {
-    protected $modelName = 'App\Models\ProductsModel';
+    // protected $model     = 'App\Models\UomsModel';
     protected $format    = 'json';
 
     /**
@@ -17,8 +18,8 @@ class Products extends ResourceController
      */
     public function index()
     {
-        $products = $this->model->findAll();
-        return $this->respond($products);
+        $uoms = $this->model->findAll();
+        return $this->respond($uoms);
     }
 
 
@@ -30,13 +31,14 @@ class Products extends ResourceController
      * 
      * @return ResponseInterface
      */
-    public function productsShort()
+    public function uomsShort()
     {
-		$prods = $this->model->select('id, name')
-                     ->orderBy('name', 'ASC') // Order by the 'name' column in ascending order
-                     ->findAll();
-		// dd("last query", getLastQuery());
-        return $this->respond($prods);
+        $model = model('App\Models\UomsModel');
+		$uoms = $model->select('id, name')
+                ->orderBy('name', 'ASC') // Order by the 'name' column in ascending order
+                ->findAll();
+		
+        return $this->respond($uoms);
     }
 
 
@@ -50,11 +52,11 @@ class Products extends ResourceController
      */
     public function show($id = null)
     {
-        $product = $this->model->find($id);
-        if (!$product) {
+        $uom = $this->model->find($id);
+        if (!$uom) {
             return $this->failNotFound('Product not found');
         }
-        return $this->respond($product);
+        return $this->respond($uom);
     }
 
 
@@ -70,7 +72,7 @@ class Products extends ResourceController
             $response =
                 [
                     'status'   => 201,
-                    'messages' => ['success' => 'Product created successfully'],
+                    'messages' => ['success' => 'U.O.M. created successfully'],
                 ];
             return $this->respondCreated($response);
         } else {
@@ -90,8 +92,8 @@ class Products extends ResourceController
      */
     public function update($id = null)
     {
-        $product = $this->model->find($id);
-        if (!$product) {
+        $uom = $this->model->find($id);
+        if (!$uom) {
             return $this->failNotFound('Product not found');
         }
 
@@ -114,8 +116,8 @@ class Products extends ResourceController
      */
     public function delete($id = null)
     {
-        $product = $this->model->find($id);
-        if (!$product) {
+        $uom = $this->model->find($id);
+        if (!$uom) {
             return $this->failNotFound('Product not found');
         }
         $this->model->delete($id);

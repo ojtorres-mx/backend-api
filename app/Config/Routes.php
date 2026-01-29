@@ -19,8 +19,9 @@ $routes->group('', ['filter' => 'cors'], static function (RouteCollection $route
         $routes->resource('customers');
         $routes->resource('orders');
 
-        $routes->get('prods',                   'Products::productsShort');
+        $routes->get('products_short',          'Products::productsShort');
         $routes->get('customers_short',         'Customers::customersShort');
+        $routes->get('uoms_short',              'Uoms::uomsShort');
         $routes->get('orders_numbers/(.*)',     'Orders::getOrderNumbersByUser/$1');
         $routes->get('order_by_number/(.*)',    'Orders::getOrderByNumber/$1');
         $routes->get('order_short/(.*)',        'Orders::getOrderMasterShort/$1');

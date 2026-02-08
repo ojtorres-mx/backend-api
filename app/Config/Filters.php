@@ -16,7 +16,9 @@ use App\Filters\Cors;
 
 class Filters extends BaseFilters
 {
-    /**
+    
+	
+	/**
      * Configures aliases for Filter classes to
      * make reading things nicer and simpler.
      *
@@ -31,10 +33,10 @@ class Filters extends BaseFilters
         'honeypot'      => Honeypot::class,
         'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
-        'cors'          => CORS::class,
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+		'cors'          => CORS::class,
     ];
 
 
@@ -65,10 +67,16 @@ class Filters extends BaseFilters
         ],
     ];
 
+
+
+
     /**
      * List of filter aliases that are always
      * applied before and after every request.
      *
+	 * used to define filters that should be applied globally across all requests 
+	 * or specific groups of requests within your application.
+	 *
      * @var array{
      *     before: array<string, array{except: list<string>|string}>|list<string>,
      *     after: array<string, array{except: list<string>|string}>|list<string>
@@ -76,34 +84,22 @@ class Filters extends BaseFilters
      */
 	 
     public array $globals = [
-        'before' => [
+        'before' => [ // Filters listed in the before array run before the controller action is executed
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',
-            'cors'
+            // 'cors'
         ],
-        'after' => [
+        'after' => [ // Filters listed in the after array run after the controller action has finished executing but before the final output is sent to the user's browser
             'toolbar',
             // 'honeypot',
             // 'secureheaders',
-			'cors' // Add 'cors' here as well for After filters
+			// 'cors' // Add 'cors' here as well for After filters
         ],
     ];
 
 
 
-    /*
-    public array $globals = [
-        'before' => [
-            // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
-        ],
-        'after' => [
-            'after' => ['cors'], // Apply globally after all requests
-        ],
-    ];
-    */
 
     /**
      * List of filter aliases that works on a
@@ -120,6 +116,9 @@ class Filters extends BaseFilters
      */
     public array $methods = ['options' => ['cors']];
 
+
+
+
     /**
      * List of filter aliases that should run on any
      * before or after URI patterns.
@@ -129,10 +128,11 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [
-        'csrf' => \CodeIgniter\Filters\CSRF::class,
-        'toolbar' => \CodeIgniter\Filters\DebugToolbar::class,
-        'honeypot' => \CodeIgniter\Filters\Honeypot::class,
-        'cors' => \App\Filters\CORS::class, // <-- Make sure this line is present
+    public array $filters = 
+	[
+        'csrf' 		=> \CodeIgniter\Filters\CSRF::class,
+        'toolbar' 	=> \CodeIgniter\Filters\DebugToolbar::class,
+        'honeypot' 	=> \CodeIgniter\Filters\Honeypot::class,
+        //'cors' 		=> \App\Filters\CORS::class, // <-- Make sure this line is present
     ];
 }

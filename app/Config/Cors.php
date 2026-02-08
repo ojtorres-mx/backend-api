@@ -10,7 +10,7 @@ use CodeIgniter\Config\BaseConfig;
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
  */
 class Cors extends BaseConfig
-{
+{   
     /**
      * The default CORS configuration.
      *
@@ -23,8 +23,9 @@ class Cors extends BaseConfig
      *      allowedMethods: list<string>,
      *      maxAge: int,
      *  }
-     */
-    public array $default = [
+     */ 
+    public array $default = 
+	[
         /**
          * Origins for the `Access-Control-Allow-Origin` header.
          *
@@ -34,31 +35,29 @@ class Cors extends BaseConfig
          *   - ['http://localhost:8080']
          *   - ['https://www.example.com']
          */
-        'allowedOrigins' =>
-        [
-            'allowedOrigins' => // Explicitly list the client origin
-			[
-				'http://pyrgous-admin.local',
-				'http://backend-api.local/public/api/prods'
-			], 
-            'allowedHeaders' => ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization', 'Client-Security-Token'],
-            'allowedMethods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], // Allow all necessary methods
-            'maxAge' => 3600,
-            'allowCredentials' => false,
-        ],
-        'allowedHeaders' => ['Content-Type', 'Accept', 'Authorization', 'X-Requested-With'], // Add necessary headers
-        'allowedMethods' => ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // Add necessary methods
-        'maxAge' => 86400,
-        'supportsCredentials' => false,
-
-
-
-
-
-
-
-
-
+		 
+		'allowedOrigins' => 
+		[
+			'http://pyrgous-admin.local',
+			'http://pyrgous-vendors.local/',
+			'http://backend-api.local/public/api/prods',
+			'http://localhost:3000'
+		], // Replace with your actual origins
+        
+		'allowedHeaders' => ['Origin', 'X-Requested-With', 'Content-Type', 'Accept', 'Authorization', 'Client-Security-Token'],
+        
+		'allowedMethods' => ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], // Allow all necessary methods
+        
+		'exposedHeaders' => [],
+		
+		'allowedOriginsPatterns' => [],
+        
+		'maxAge' => 86400, // Cache preflight request for 1 day
+        
+		'supportsCredentials' => false,
+        
+		
+		
         /**
          * Origin regex patterns for the `Access-Control-Allow-Origin` header.
          *
@@ -69,9 +68,10 @@ class Cors extends BaseConfig
          *
          * E.g.:
          *   - ['https://\w+\.example\.com']
-         */
-        'allowedOriginsPatterns' => ['http://pyrgous-admin.local'],
-
+         
+        'allowedOriginsPatterns' => [],
+		*/
+		
         /**
          * Weather to send the `Access-Control-Allow-Credentials` header.
          *
@@ -79,9 +79,11 @@ class Cors extends BaseConfig
          * the server allows cross-origin HTTP requests to include credentials.
          *
          * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Credentials
-         */
+         
         'supportsCredentials' => false,
-
+		*/
+		
+		
         /**
          * Set headers to allow.
          *
@@ -90,7 +92,7 @@ class Cors extends BaseConfig
          * indicate which HTTP headers can be used during the actual request.
          *
          * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Headers
-         */
+         
         'allowedHeaders' => [
             'Origin',
             'X-Requested-With',
@@ -98,7 +100,7 @@ class Cors extends BaseConfig
             'Accept',
             'Authorization',
         ],
-
+		*/
         /**
          * Set headers to expose.
          *
@@ -107,9 +109,9 @@ class Cors extends BaseConfig
          * in the browser, in response to a cross-origin request.
          *
          * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Expose-Headers
-         */
+         
         'exposedHeaders' => [],
-
+		*/
         /**
          * Set methods to allow.
          *
@@ -121,7 +123,7 @@ class Cors extends BaseConfig
          *   - ['GET', 'POST', 'PUT', 'DELETE']
          *
          * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Allow-Methods
-         */
+         
         'allowedMethods' =>
         [
             'GET',
@@ -130,12 +132,14 @@ class Cors extends BaseConfig
             'DELETE',
             'OPTIONS',
         ],
-
+		*/
         /**
          * Set how many seconds the results of a preflight request can be cached.
          *
          * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Access-Control-Max-Age
-         */
+         
         'maxAge' => 7200,
+		*/
     ];
+    
 }

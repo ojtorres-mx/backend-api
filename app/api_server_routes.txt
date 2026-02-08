@@ -1,0 +1,45 @@
++---------+--------------------------+------+-------------------------------------------------------+----------------+---------------+
+| Method  | Route                    | Name | Handler                                               | Before Filters | After Filters |
++---------+--------------------------+------+-------------------------------------------------------+----------------+---------------+
+| GET     | /                        | »    | \App\Controllers\Home::index                          |                | toolbar       |
+| GET     | products                 | »    | \App\Controllers\Products::index                      |                | toolbar       |
+| GET     | products/new             | »    | \App\Controllers\Products::new                        |                | toolbar       |
+| GET     | products/(.*)/edit       | »    | \App\Controllers\Products::edit/$1                    |                | toolbar       |
+| GET     | products/(.*)            | »    | \App\Controllers\Products::show/$1                    |                | toolbar       |
+| GET     | api/products             | »    | \App\Controllers\API\Products::index                  | cors           | cors toolbar  |
+| GET     | api/products/new         | »    | \App\Controllers\API\Products::new                    | cors           | cors toolbar  |
+| GET     | api/products/(.*)/edit   | »    | \App\Controllers\API\Products::edit/$1                | cors           | cors toolbar  |
+| GET     | api/products/(.*)        | »    | \App\Controllers\API\Products::show/$1                | cors           | cors toolbar  |
+| GET     | api/customers            | »    | \App\Controllers\API\Customers::index                 | cors           | cors toolbar  |
+| GET     | api/customers/new        | »    | \App\Controllers\API\Customers::new                   | cors           | cors toolbar  |
+| GET     | api/customers/(.*)/edit  | »    | \App\Controllers\API\Customers::edit/$1               | cors           | cors toolbar  |
+| GET     | api/customers/(.*)       | »    | \App\Controllers\API\Customers::show/$1               | cors           | cors toolbar  |
+| GET     | api/orders               | »    | \App\Controllers\API\Orders::index                    | cors           | cors toolbar  |
+| GET     | api/orders/new           | »    | \App\Controllers\API\Orders::new                      | cors           | cors toolbar  |
+| GET     | api/orders/(.*)/edit     | »    | \App\Controllers\API\Orders::edit/$1                  | cors           | cors toolbar  |
+| GET     | api/orders/(.*)          | »    | \App\Controllers\API\Orders::show/$1                  | cors           | cors toolbar  |
+| GET     | api/products_short       | »    | \App\Controllers\API\Products::productsShort          | cors           | cors toolbar  |
+| GET     | api/customers_short      | »    | \App\Controllers\API\Customers::customersShort        | cors           | cors toolbar  |
+| GET     | api/uoms_short           | »    | \App\Controllers\API\Uoms::uomsShort                  | cors           | cors toolbar  |
+| GET     | api/orders_numbers/(.*)  | »    | \App\Controllers\API\Orders::getOrderNumbersByUser/$1 | cors           | cors toolbar  |
+| GET     | api/order_by_number/(.*) | »    | \App\Controllers\API\Orders::getOrderByNumber/$1      | cors           | cors toolbar  |
+| GET     | api/order_short/(.*)     | »    | \App\Controllers\API\Orders::getOrderMasterShort/$1   | cors           | cors toolbar  |
+| POST    | products                 | »    | \App\Controllers\Products::create                     |                | toolbar       |
+| POST    | api/products             | »    | \App\Controllers\API\Products::create                 | cors           | cors toolbar  |
+| POST    | api/customers            | »    | \App\Controllers\API\Customers::create                | cors           | cors toolbar  |
+| POST    | api/orders               | »    | \App\Controllers\API\Orders::create                   | cors           | cors toolbar  |
+| PATCH   | products/(.*)            | »    | \App\Controllers\Products::update/$1                  |                | toolbar       |
+| PATCH   | api/products/(.*)        | »    | \App\Controllers\API\Products::update/$1              | cors           | cors toolbar  |
+| PATCH   | api/customers/(.*)       | »    | \App\Controllers\API\Customers::update/$1             | cors           | cors toolbar  |
+| PATCH   | api/orders/(.*)          | »    | \App\Controllers\API\Orders::update/$1                | cors           | cors toolbar  |
+| PUT     | products/(.*)            | »    | \App\Controllers\Products::update/$1                  |                | toolbar       |
+| PUT     | api/products/(.*)        | »    | \App\Controllers\API\Products::update/$1              | cors           | cors toolbar  |
+| PUT     | api/customers/(.*)       | »    | \App\Controllers\API\Customers::update/$1             | cors           | cors toolbar  |
+| PUT     | api/orders/(.*)          | »    | \App\Controllers\API\Orders::update/$1                | cors           | cors toolbar  |
+| DELETE  | products/(.*)            | »    | \App\Controllers\Products::delete/$1                  |                | toolbar       |
+| DELETE  | api/products/(.*)        | »    | \App\Controllers\API\Products::delete/$1              | cors           | cors toolbar  |
+| DELETE  | api/customers/(.*)       | »    | \App\Controllers\API\Customers::delete/$1             | cors           | cors toolbar  |
+| DELETE  | api/orders/(.*)          | »    | \App\Controllers\API\Orders::delete/$1                | cors           | cors toolbar  |
+| OPTIONS | api/prods                | »    | (Closure)                                             | cors           | cors toolbar  |
+| OPTIONS | (.*)                     | »    | (Closure)                                             | cors           | cors toolbar  |
++---------+--------------------------+------+-------------------------------------------------------+----------------+---------------+

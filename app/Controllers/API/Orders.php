@@ -125,8 +125,8 @@ class Orders extends ResourceController
             ->limit(10)
             ->findAll();
         $data  = ['order_numbers' => $orders];
-
-        return $this->respondCreated($data);
+		
+        return $this->respond($data);
     }
 
 

@@ -12,9 +12,12 @@ $routes->resource('products');
 
 // In app/Config/Routes.php
 
-$routes->group('', ['filter' => 'cors'], static function (RouteCollection $routes): void {
-    // Group your API routes here
-    $routes->group('api', ['namespace' => '\\App\\Controllers\\API'], function ($routes) {
+$routes->group('', ['filter' => 'cors'], static function (RouteCollection $routes): void 
+{
+    
+	// Group your API routes here
+    $routes->group('api', ['namespace' => '\\App\\Controllers\\API'], function ($routes) 
+	{
         $routes->resource('products');
         $routes->resource('customers');
         $routes->resource('orders');
@@ -27,13 +30,16 @@ $routes->group('', ['filter' => 'cors'], static function (RouteCollection $route
         $routes->get('order_short/(.*)',        'Orders::getOrderMasterShort/$1');
     });
 
+
     // Handle OPTIONS preflight requests for the specific route
     $routes->options('api/prods', static function () {
         return Services::response()->setStatusCode(204)->setHeader('Allow', 'OPTIONS, GET, POST, PUT, DELETE');
     });
 
+
     $routes->options('(:any)', static function () {
         // Return an empty response with CORS headers applied by the filter
         return Services::response();
     }, ['filter' => 'cors']);
+	
 });

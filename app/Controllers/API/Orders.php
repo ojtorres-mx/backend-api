@@ -108,7 +108,7 @@ class Orders extends ResourceController
 
 
 
-    /**
+    /** 22,957.8 = $60 * 382,63
      * get all orders numbers for an specific user.
      *
      * @param string|null $user_code
@@ -118,12 +118,15 @@ class Orders extends ResourceController
     public function getOrderNumbersByUser($user_code = null)
     {
         $model = model('App\Models\OrdersModel');
-        // Find orders where the 'user ' is equal to usercode parameter value
-        $orders = $model->select('order_number, created_at')
-            ->orderBy('master_id', 'DESC')
-            ->where('requestor', $user_code)
-            ->limit(10)
-            ->findAll();
+        
+		// Find orders where the 'user ' is equal to usercode parameter value
+		$orders = $model->select("order_number, DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s') as created_at")
+		  ->orderBy('master_id', 'DESC')
+		  ->where('requestor', $user_code)
+		  ->limit(10)
+		  ->asArray() // <--- To get only the formatted string, use the asArray() method before findAll() to force CI4 to return raw data instead of objects:
+		  ->findAll();
+		        
         $data  = ['order_numbers' => $orders];
 		
         return $this->respond($data);

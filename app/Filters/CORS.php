@@ -23,8 +23,11 @@ class CORS implements FilterInterface
 			'http://pyrgous-admin.local/public/api/prods',
 		];
 		
+		
         // Get the origin of the current request
         $this->origin = $request->getHeaderLine('Origin');
+		log_message('info', '0 -- origin of the current request --> '  . print_r($this->origin . ' -- (' . $request->getHeaderLine('Origin') .')', true));
+		
 		
 		// Check if the request origin is in our allowed list
         if (in_array($this->origin, $allowedOrigins)) 
@@ -38,8 +41,8 @@ class CORS implements FilterInterface
 		else
 		{
 			// Create and return a response object to stop further execution
-			log_message('warning', 'Unauthorized API access attempt from origin: '. $this->origin );
-			return $this->failUnauthorized('Invalid API key provided.');
+			log_message('warning', '** Unauthorized API access attempt from origin: **'. $this->origin .' **');
+			return $this->failUnauthorized('Invalid API key provided.'. $this->origin);
 		}
 		
 	        
